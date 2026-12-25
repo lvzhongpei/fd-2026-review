@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FD事T · 2026 年度数据回顾 — interactions
+   FD事业T · 2026 年度数据回顾 —— 换一把尺子，量一遍 2026
    ========================================================================== */
 (function () {
   'use strict';
@@ -7,31 +7,13 @@
   const $  = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const fmt = n => Math.round(n).toLocaleString('en-US');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
 
   /* ------------------------------------------------------------------
-     DATA — from 年度数据_精简.xlsx (values kept as displayed in the sheet)
+     29 个品类全家福（用于尾声滚动字幕）
      ------------------------------------------------------------------ */
-  // 出口 · 其余 12 个品类（按年度数量降序，与表格一致）
-  const DECK = [
-    { name: '冷冻蔬菜', val: 13725478, unit: '斤', orig: '6,862,739 千克', note: '土豆、白菜、西葫芦', fact: '够 12,535 个三口之家吃一年' },
-    { name: '泡菜',     val: 7174628,  unit: '斤', orig: '3,587,314 千克', note: '', fact: '按 100 斤一缸，能腌 71,746 缸' },
-    { name: '包装面',   val: 3310996,  unit: '袋', orig: '', note: '意大利面、乌冬面', fact: '一天一袋，能吃 9,071 年' },
-    { name: '拉面',     val: 3200220,  unit: '袋', orig: '', note: '', fact: '一天一袋，能吃 8,768 年' },
-    { name: '粉条',     val: 5823960,  unit: '斤', orig: '2,911,980 千克', note: '', fact: '按一顿二两，够 29,119,800 顿' },
-    { name: '速冻点心', val: 2806726,  unit: '斤', orig: '1,403,363 千克', note: '土豆饼、薯饼、面饼', fact: '一斤装一袋，正好 2,806,726 袋' },
-    { name: '鱼肉制品', val: 2396800,  unit: '斤', orig: '1,198,400 千克', note: '鱼豆腐、虾串', fact: '按一包 250 克，是 4,793,600 包' },
-    { name: '鸡肉制品', val: 1279978,  unit: '斤', orig: '639,989 千克', note: '唐扬鸡块、唐扬串', fact: '按一袋 500 克，是 1,279,978 袋' },
-    { name: '鱼排',     val: 1037240,  unit: '斤', orig: '518,620 千克', note: '鳕鱼排', fact: '按一片 100 克，是 5,186,200 片' },
-    { name: '虾排',     val: 1035600,  unit: '斤', orig: '517,800 千克', note: '', fact: '按一片 100 克，是 5,178,000 片' },
-    { name: '油',       val: 799600,   unit: '斤', orig: '399,800 千克', note: '出口用油，以千克计', fact: '每人每天 30 克，够 36,511 人吃一年' },
-    { name: '冷冻水果', val: 282000,   unit: '斤', orig: '141,000 千克', note: '冷冻莓类', fact: '按一包 250 克，是 564,000 包' }
-  ];
-  const TONES = ['tomato', 'yolk', 'ink', 'cream'];
-
-  // 全家福 · 29 个品类（出口 13 + 非出口 16）
   const ALL = [
     ['饼干', '252,652,000', '片'], ['冷冻蔬菜', '13,725,478', '斤'], ['泡菜', '7,174,628', '斤'],
     ['包装面', '3,310,996', '袋'], ['拉面', '3,200,220', '袋'], ['粉条', '5,823,960', '斤'],
@@ -43,38 +25,6 @@
     ['猪肉', '7,635', '头'], ['牛肉', '233,072', '斤'], ['香蕉', '1,209,023', '个'], ['苹果', '981,489', '个']
   ];
 
-  /* ------------------------------------------------------------------
-     RENDER · deck cards
-     ------------------------------------------------------------------ */
-  const deck = $('#deck');
-  const deckTrack = $('#deckTrack');
-  const deckNow = $('#deckNow');
-
-  if (deckTrack) {
-    let html = '';
-    DECK.forEach((d, i) => {
-      const tone = TONES[i % TONES.length];
-      const no = String(i + 1).padStart(2, '0');
-      html +=
-        '<article class="card card--' + tone + '">' +
-          '<div class="card__top"><span class="card__no">' + no + '</span><span class="card__tag">出口</span></div>' +
-          '<div class="card__body">' +
-            '<h3 class="card__name">' + d.name + '</h3>' +
-            '<div class="card__figure"><span class="num" data-count="' + d.val + '">' + fmt(d.val) + '</span><span class="card__unit">' + d.unit + '</span></div>' +
-            (d.orig ? '<p class="card__orig">＝ ' + d.orig + '</p>' : '') +
-          '</div>' +
-          '<div class="card__foot">' +
-            (d.note ? '<p class="card__note">' + d.note + '</p>' : '') +
-            '<p class="card__fact">' + d.fact + '</p>' +
-          '</div>' +
-        '</article>';
-    });
-    deckTrack.innerHTML = html;
-  }
-
-  /* ------------------------------------------------------------------
-     RENDER · ticker rows + marquee duplication
-     ------------------------------------------------------------------ */
   function tickerGroup(items) {
     return items.map(it =>
       '<span class="tick"><span class="tick__name">' + it[0] + '</span>' +
@@ -82,71 +32,61 @@
       '<span class="tick__st">✦</span></span>'
     ).join('');
   }
-  const tickA = $('#tickA'), tickB = $('#tickB');
-  if (tickA) {
-    tickA.innerHTML = tickerGroup(ALL.slice(0, 15));
-    tickA.insertAdjacentHTML('beforeend', tickerGroup(ALL.slice(0, 15)));
-  }
-  if (tickB) {
-    tickB.innerHTML = tickerGroup(ALL.slice(15));
-    tickB.insertAdjacentHTML('beforeend', tickerGroup(ALL.slice(15)));
-  }
-  $$('.band__track').forEach(track => {
-    const g = track.firstElementChild;
-    if (!g) return;
-    const c = g.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    track.appendChild(c);
-  });
+  (function buildTickers() {
+    const tickA = $('#tickA'), tickB = $('#tickB');
+    if (tickA) {
+      tickA.innerHTML = tickerGroup(ALL.slice(0, 15));
+      tickA.insertAdjacentHTML('beforeend', tickerGroup(ALL.slice(0, 15)));
+    }
+    if (tickB) {
+      tickB.innerHTML = tickerGroup(ALL.slice(15));
+      tickB.insertAdjacentHTML('beforeend', tickerGroup(ALL.slice(15)));
+    }
+  })();
 
   /* ------------------------------------------------------------------
-     NOODLE LINES — flowing wavy strokes behind the noodles section
+     小票条形码（纯装饰）
      ------------------------------------------------------------------ */
-  (function buildNoodles() {
-    const svg = $('#noodleLines');
+  (function buildBarcode() {
+    const svg = $('#barcode');
     if (!svg) return;
-    const W = 1440, H = 900, N = 10;
-    let out = '';
-    for (let i = 0; i < N; i++) {
-      const yBase = 80 + i * 86;
-      const amp = 24 + (i % 3) * 16;
-      const wl = 380 + (i % 4) * 120;
-      const ph = i * 1.37;
-      let d = '';
-      for (let x = -48; x <= W + 48; x += 24) {
-        const y = yBase + Math.sin((x / wl) * Math.PI * 2 + ph) * amp + Math.sin((x / 170) * Math.PI * 2 + i) * 5;
-        d += (x === -48 ? 'M' : 'L') + x + ',' + y.toFixed(1);
-      }
-      const len = 720 + ((i * 263) % 1100);
-      const dur = 34 + (i % 5) * 9;
-      const sw = 2.4 + (i % 3) * 1.1;
-      const op = 0.12 + (i % 3) * 0.045;
-      out += '<path d="' + d + '" pathLength="3000" stroke-width="' + sw + '" stroke-opacity="' + op +
-             '" stroke-dasharray="' + len + ' ' + (3000 - len) + '" style="animation:noodleflow ' + dur + 's linear infinite"/>';
+    let x = 2, out = '', i = 0;
+    while (x < 238) {
+      const w = 1 + ((i * 5) % 3);
+      out += '<rect x="' + x + '" y="0" width="' + w + '" height="40" fill="#16130F"/>';
+      x += w + 1 + (i % 3);
+      i++;
     }
     svg.innerHTML = out;
   })();
 
   /* ------------------------------------------------------------------
-     REVEAL + COUNTERS
+     NUMBER COUNTERS
      ------------------------------------------------------------------ */
   function runCount(el) {
     if (el._counted) return;
     el._counted = true;
     const target = Number(el.getAttribute('data-count')) || 0;
-    if (reduce) { el.textContent = fmt(target); return; }
-    const dur = target >= 1000000 ? 1900 : target >= 10000 ? 1500 : 1100;
+    const dec = Number(el.getAttribute('data-dec')) || 0;
+    const out = v => dec
+      ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })
+      : Math.round(v).toLocaleString('en-US');
+    if (reduce) { el.textContent = out(target); return; }
+    const dur = target >= 1000000 ? 1900 : target >= 10000 ? 1500 : 1200;
     const t0 = performance.now();
     function step(now) {
       const t = Math.min(1, (now - t0) / dur);
       const e = 1 - Math.pow(1 - t, 4);
-      el.textContent = fmt(target * e);
+      el.textContent = out(target * e);
       if (t < 1) requestAnimationFrame(step);
-      else el.textContent = fmt(target);
+      else el.textContent = out(target);
     }
     requestAnimationFrame(step);
   }
 
+  /* ------------------------------------------------------------------
+     REVEAL + COUNTERS
+     ------------------------------------------------------------------ */
   if ('IntersectionObserver' in window) {
     const ioReveal = new IntersectionObserver((entries) => {
       entries.forEach(en => {
@@ -155,7 +95,7 @@
           ioReveal.unobserve(en.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     $$('[data-io]').forEach(el => ioReveal.observe(el));
 
     const ioCount = new IntersectionObserver((entries) => {
@@ -165,161 +105,212 @@
           ioCount.unobserve(en.target);
         }
       });
-    }, { threshold: 0.4, rootMargin: '0px 0px -4% 0px' });
-    $$('[data-count]').forEach(el => ioCount.observe(el));
+    }, { threshold: 0.35, rootMargin: '0px 0px -4% 0px' });
+    $$('[data-count]:not([data-late])').forEach(el => ioCount.observe(el));
   } else {
     $$('[data-io]').forEach(el => el.classList.add('in'));
     $$('[data-count]').forEach(runCount);
   }
 
   /* ------------------------------------------------------------------
-     NUMBER FITTER — protects gigantic numerals on narrow / fallback fonts
+     NUMBER FITTER — 防止窄屏或回退字体导致巨型数字溢出
      ------------------------------------------------------------------ */
   function fitNumbers() {
     $$('.num').forEach(el => {
       el.style.fontSize = '';
       const parent = el.parentElement;
       if (!parent) return;
-      let avail = parent.clientWidth;
-      if (el.closest('.fruit-ball')) avail = avail * 0.8;
+      const avail = parent.clientWidth;
       if (!avail) return;
-      const w = el.getBoundingClientRect().width;
-      if (w > avail + 0.5) {
-        const fs = parseFloat(getComputedStyle(el).fontSize);
-        if (fs) el.style.fontSize = (fs * (avail / w) * 0.985).toFixed(2) + 'px';
+      // 若数字后面紧跟单位（直接兄弟节点），把单位一起算进宽度，避免单位被挤到下一行
+      let unit = null;
+      for (let i = 0; i < parent.children.length; i++) {
+        const ch = parent.children[i];
+        if (ch !== el && (ch.classList.contains('unit') || ch.classList.contains('punch__unit'))) { unit = ch; break; }
+      }
+      let fs = parseFloat(getComputedStyle(el).fontSize);
+      const gap = parseFloat(getComputedStyle(parent).columnGap) || 0;
+      const unitExtra = unit
+        ? gap + (parseFloat(getComputedStyle(unit).marginLeft) || 0) + unit.getBoundingClientRect().width
+        : 0;
+      for (let pass = 0; pass < 5; pass++) {
+        const availNow = parent.clientWidth;
+        const nr = el.getBoundingClientRect();
+        const groupW = nr.width + unitExtra;
+        if (!fs || !nr.width || groupW <= availNow + 0.5) break;
+        fs = fs * (Math.max(40, availNow - unitExtra) / nr.width) * 0.985;
+        el.style.fontSize = fs.toFixed(2) + 'px';
       }
     });
   }
 
   /* ------------------------------------------------------------------
-     EGGS — canvas dot field (each dot ≈ 10,000 eggs, 2,017 dots)
+     尺二 · 节拍 — 停留即增长
      ------------------------------------------------------------------ */
-  const eggs = (function () {
-    const wrap = $('#eggs');
-    const cv = $('#eggCanvas');
-    if (!wrap || !cv) return null;
-    const ctx = cv.getContext('2d');
-    const TOTAL = 2017;
-    let W = 0, H = 0, dots = [], lastU = -1, curU = 0;
-
-    function build() {
-      const r = cv.getBoundingClientRect();
-      if (r.width < 10 || r.height < 10) return;
-      W = r.width; H = r.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cols = Math.max(10, Math.round(Math.sqrt(TOTAL * W / H)));
-      const rows = Math.ceil(TOTAL / cols);
-      const cw = W / cols, ch = H / rows;
-      const base = Math.max(1.15, Math.min(cw, ch) * 0.3);
-      dots = new Array(TOTAL);
-      for (let i = 0; i < TOTAL; i++) {
-        const c = i % cols, rw = (i / cols) | 0;
-        const jx = (Math.random() - 0.5) * cw * 0.14;
-        const jy = (Math.random() - 0.5) * ch * 0.14;
-        dots[i] = {
-          x: (c + 0.5) * cw + jx,
-          y: (rw + 0.5) * ch + jy,
-          r: base * (0.72 + Math.random() * 0.5),
-          t: (c / Math.max(1, cols - 1)) * 0.55 + (rw / Math.max(1, rows - 1)) * 0.45,
-          yk: i % 13 === 4
-        };
+  const beat = (function () {
+    const sec = $('#beat');
+    if (!sec) return null;
+    const secsEl = $('#beatSecs');
+    const rows = $$('.beat__row', sec).map(row => {
+      if (row.dataset.kind === 'live') {
+        return { kind: 'live', rate: parseFloat(row.dataset.rate), el: $('.beat__live', row), last: -1 };
       }
-      lastU = -1;
-      draw(curU);
+      return {
+        kind: 'pulse',
+        period: parseFloat(row.dataset.period),
+        wait: $('.beat__wait b', row),
+        meter: $('.beat__meter i', row),
+        lastW: -1
+      };
+    });
+
+    if (reduce) {
+      if (secsEl) secsEl.textContent = '1';
+      rows.forEach(r => {
+        if (r.kind === 'live') r.el.textContent = fmt(1 * r.rate);
+        else if (r.wait) r.wait.textContent = r.period.toFixed(1);
+      });
+      return { start() {}, stop() {} };
     }
 
-    function draw(u) {
-      if (!W) return;
-      if (Math.abs(u - lastU) < 0.0008) return;
-      lastU = u;
-      ctx.clearRect(0, 0, W, H);
-      const span = 0.2;
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const a = clamp((u * (1 + span) - d.t * span) / 0.14, 0, 1);
-        if (a <= 0.001) continue;
-        ctx.globalAlpha = a * (d.yk ? 0.96 : 0.92);
-        ctx.fillStyle = d.yk ? '#F5B82E' : '#FFF9EC';
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r * a, 0, 6.2831853);
-        ctx.fill();
+    let acc = 0, resumeAt = 0, running = false, raf = 0, lastSecs = -1;
+
+    function frame(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(frame);
+      const t = acc + (now - resumeAt) / 1000;
+      const s = Math.floor(t);
+      if (s !== lastSecs) {
+        lastSecs = s;
+        if (secsEl) secsEl.textContent = s;
       }
-      ctx.globalAlpha = 1;
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (r.kind === 'live') {
+          const v = Math.floor(t * r.rate);
+          if (v !== r.last) {
+            r.last = v;
+            r.el.textContent = fmt(v);
+          }
+        } else {
+          const cyc = t % r.period;
+          const w = Math.round((r.period - cyc) * 10) / 10;
+          if (w !== r.lastW) {
+            r.lastW = w;
+            if (r.wait) r.wait.textContent = w.toFixed(1);
+          }
+          if (r.meter) r.meter.style.width = ((cyc / r.period) * 100).toFixed(1) + '%';
+        }
+      }
     }
 
-    return {
-      build: build,
-      set: function (u) { curU = u; draw(u); }
-    };
+    function start() {
+      if (running) return;
+      running = true;
+      resumeAt = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (!running) return;
+      acc += (performance.now() - resumeAt) / 1000;
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) start(); else stop(); });
+      }, { threshold: 0.22 });
+      io.observe(sec);
+    } else {
+      start();
+    }
+    return { start, stop };
   })();
 
   /* ------------------------------------------------------------------
-     DECK — pinned horizontal scroll (desktop only)
+     PINS — 高度 / 液位 / 时间
      ------------------------------------------------------------------ */
-  const mqDeck = window.matchMedia('(min-width: 1000px)');
-  let deckOverflow = 0;
-  let deckIdx = 0;
+  const heightPin = $('#height');
+  const hsCards = heightPin ? $$('.hs', heightPin) : [];
+  const hsIndex = $$('#heightIndex li');
+  let hsLast = -1;
 
-  function layoutDeck() {
-    if (!deck || !deckTrack) return;
-    const on = mqDeck.matches && !reduce && deckTrack.children.length > 0;
-    deck.classList.toggle('deck--pinned', on);
-    deck.style.height = '';
-    deckTrack.style.transform = '';
-    deckOverflow = 0;
-    if (!on) return;
-    const overflow = Math.ceil(deckTrack.scrollWidth - window.innerWidth);
-    if (overflow <= 60) { deck.classList.remove('deck--pinned'); return; }
-    deckOverflow = overflow;
-    deck.style.height = (window.innerHeight + overflow) + 'px';
-    updateDeck();
+  function updateHeight(p) {
+    if (!hsCards.length) return;
+    const idx = Math.min(hsCards.length - 1, Math.floor(p * hsCards.length * 0.9995));
+    if (idx === hsLast) return;
+    hsLast = idx;
+    hsCards.forEach((c, i) => c.classList.toggle('is-on', i === idx));
+    hsIndex.forEach((li, i) => li.classList.toggle('on', i === idx));
+    const late = $('[data-late]', hsCards[idx]);
+    if (late) runCount(late);
   }
 
-  function updateDeck() {
-    if (!deck || !deck.classList.contains('deck--pinned')) return;
-    const r = deck.getBoundingClientRect();
-    const total = deck.offsetHeight - window.innerHeight;
-    if (total <= 0) return;
-    const p = clamp(-r.top / total, 0, 1);
-    deckTrack.style.transform = 'translate3d(' + (-p * deckOverflow).toFixed(2) + 'px,0,0)';
-    const idx = Math.min(DECK.length, Math.floor(p * DECK.length) + 1);
-    if (idx !== deckIdx && deckNow) {
-      deckIdx = idx;
-      deckNow.textContent = String(idx).padStart(2, '0');
+  const timeSec = $('#time');
+  const timeYearsEl = $('#timeYears');
+  const timeNote = $('#timeNote');
+  const timeMarks = timeSec ? $$('.time__marks li', timeSec) : [];
+  const YEAR_TOTAL = 55249;
+  let lastYears = -1;
+
+  function updateTime(p) {
+    if (!timeSec) return;
+    const years = Math.round(YEAR_TOTAL * (1 - p));
+    if (years !== lastYears) {
+      lastYears = years;
+      if (timeYearsEl) timeYearsEl.textContent = years.toLocaleString('en-US');
+      if (timeNote) {
+        timeNote.textContent = years === 0
+          ? '到今天，刚好吃完最后一枚。'
+          : (years < 7000
+            ? '只剩不到 7,000 年了——那时河姆渡人刚开始种水稻。'
+            : (years < 30000
+              ? '已经吃过山顶洞人那一段，还没轮到河姆渡。'
+              : '起点是 5 万多年前的旧石器时代，离山顶洞人还差着 2 万多年。'));
+      }
+    }
+    for (let i = 0; i < timeMarks.length; i++) {
+      const y = parseFloat(timeMarks[i].style.getPropertyValue('--y')) / 100;
+      timeMarks[i].classList.toggle('on', p >= y - 0.004);
     }
   }
 
   /* ------------------------------------------------------------------
-     MAIN LOOP — scenes, deck, progress
+     SCROLL LOOP — pins / cover parallax / progress
      ------------------------------------------------------------------ */
   const progressEl = $('#progress');
-  const scenes = [];
   const cover = $('.cover');
-  if (cover) scenes.push({ el: cover, type: 'scene' });
-  if (eggs) scenes.push({ el: $('#eggs'), type: 'eggs' });
-  $$('.chapter__watermark').forEach(w => scenes.push({ el: w, type: 'scene' }));
-
+  const pins = $$('[data-pin]').map(el => ({ el: el, type: el.dataset.pin }));
   let rafId = 0;
+
   function tick() {
     rafId = 0;
     const vh = window.innerHeight;
 
-    for (let i = 0; i < scenes.length; i++) {
-      const s = scenes[i];
-      const r = s.el.getBoundingClientRect();
-      if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) continue;
-      const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      s.el.style.setProperty('--p', p.toFixed(4));
-      if (s.type === 'eggs') eggs.set(clamp((p - 0.05) / 0.34, 0, 1));
+    if (cover) {
+      const r = cover.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        cover.style.setProperty('--p', p.toFixed(4));
+      }
     }
 
-    updateDeck();
+    for (let i = 0; i < pins.length; i++) {
+      const pin = pins[i];
+      const r = pin.el.getBoundingClientRect();
+      if (r.bottom < -vh * 0.4 || r.top > vh * 1.4) continue;
+      const total = pin.el.offsetHeight - vh;
+      const p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      pin.el.style.setProperty('--p', p.toFixed(4));
+      if (pin.type === 'height') updateHeight(p);
+      else if (pin.type === 'time') updateTime(p);
+    }
 
     const max = root.scrollHeight - vh;
-    if (progressEl) progressEl.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4) + ')';
+    if (progressEl) {
+      progressEl.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4) + ')';
+    }
   }
 
   function requestTick() {
@@ -327,33 +318,27 @@
   }
 
   /* ------------------------------------------------------------------
-     RESIZE / INIT
+     INIT
      ------------------------------------------------------------------ */
   let resizeId = 0;
   function onResize() {
     if (resizeId) cancelAnimationFrame(resizeId);
     resizeId = requestAnimationFrame(() => {
       resizeId = 0;
-      if (eggs) eggs.build();
-      layoutDeck();
       fitNumbers();
       requestTick();
     });
   }
 
   function init() {
-    if (eggs) eggs.build();
-    layoutDeck();
     fitNumbers();
     requestTick();
     window.addEventListener('scroll', requestTick, { passive: true });
     window.addEventListener('resize', onResize);
-    window.addEventListener('load', () => { if (eggs) eggs.build(); layoutDeck(); fitNumbers(); requestTick(); });
+    window.addEventListener('load', () => { fitNumbers(); requestTick(); });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => { layoutDeck(); fitNumbers(); requestTick(); });
+      document.fonts.ready.then(() => { fitNumbers(); requestTick(); });
     }
-    if (mqDeck.addEventListener) mqDeck.addEventListener('change', onResize);
-    else if (mqDeck.addListener) mqDeck.addListener(onResize);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
