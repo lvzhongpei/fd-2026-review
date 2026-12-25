@@ -772,7 +772,7 @@
     grid.innerHTML = WALL.map(function (w, i) {
       var pct = (Math.sqrt(parseFloat(w[1]) / MAXW) * 100).toFixed(1);
       var topCls = parseFloat(w[1]) >= 70 ? ' class="top"' : '';
-      return '<li' + topCls + '><span class="wall__no">' + pad2(i + 1) + '</span>' +
+      return '<li' + topCls + ' style="--i:' + i + '"><span class="wall__no">' + pad2(i + 1) + '</span>' +
         '<span class="wall__name">' + w[0] + '</span>' +
         '<span class="wall__val">' + w[1] + '<small>座</small></span>' +
         '<span class="wall__bar"><i style="--w:' + pct + '%;--i:' + i + '"></i></span></li>';
@@ -826,12 +826,13 @@
     var avail = fig.clientWidth;
     if (!avail) return;
     var gap = parseFloat(getComputedStyle(fig).columnGap) || 0;
-    var unitExtra = gap + (parseFloat(getComputedStyle(unit).marginLeft) || 0) + unit.getBoundingClientRect().width;
+    // offsetWidth 为取整后的布局宽度（不受放大动画 transform 影响），留 1.5px 余量防亚像素换行
+    var unitExtra = gap + (parseFloat(getComputedStyle(unit).marginLeft) || 0) + unit.offsetWidth + 1.5;
     var fs = parseFloat(getComputedStyle(num).fontSize);
     for (var pass = 0; pass < 5; pass++) {
-      var w = num.getBoundingClientRect().width;
+      var w = num.offsetWidth;
       if (!fs || !w) break;
-      if (w + unitExtra <= avail + 0.5) break;
+      if (w + unitExtra <= avail) break;
       fs = fs * (Math.max(40, avail - unitExtra) / w) * 0.985;
       num.style.fontSize = fs.toFixed(2) + 'px';
     }

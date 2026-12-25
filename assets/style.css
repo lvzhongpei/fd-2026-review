@@ -134,14 +134,29 @@ h1{
   font-family:var(--font-num);font-weight:700;
   font-size:clamp(5.2rem,36.8vw,11.5rem);line-height:.8;letter-spacing:.004em;
   color:var(--meta-fg);font-variant-numeric:tabular-nums;white-space:nowrap;
-  opacity:0;
+  opacity:0;transform-origin:0 100%;will-change:transform,opacity;
 }
-.screen.in .figure .num{animation:numIn .9s var(--ease) .15s forwards}
+.screen.in .figure .num{animation:numGrow 1.04s linear .12s both}
+@keyframes numGrow{
+  0%{opacity:0;transform:translate3d(0,.1em,0) scale(.5);animation-timing-function:cubic-bezier(.17,.84,.27,1)}
+  30%{opacity:1}
+  62%{opacity:1;transform:translate3d(0,0,0) scale(1.024);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  82%{opacity:1;transform:translate3d(0,0,0) scale(.995);animation-timing-function:cubic-bezier(.3,0,.4,1)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
 @keyframes numIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes unitIn{from{opacity:0;transform:translateY(.34em) scale(.72)}to{opacity:1;transform:none}}
 .figure .unit{
   font-family:var(--font-display);font-weight:900;
   font-size:clamp(1.45rem,6vw,2.2rem);color:var(--hi);letter-spacing:.04em;
-  white-space:nowrap;
+  white-space:nowrap;transform-origin:0 100%;
+}
+.screen.in .figure .unit{animation:unitIn .46s var(--ease) .88s both}
+.screen.in .analogy b{animation:emPop .56s cubic-bezier(.16,.86,.28,1.14) .94s both}
+@keyframes emPop{
+  0%{opacity:0;transform:translateY(.22em) scale(.5)}
+  40%{opacity:1}
+  100%{opacity:1;transform:none}
 }
 .analogy{
   margin:clamp(8px,1.7vh,18px) 0 0;
@@ -170,11 +185,13 @@ h1{
 .cover__29{
   font-family:var(--font-num);font-weight:700;display:inline-block;
   font-size:clamp(10.5rem,56vw,26rem);line-height:.76;letter-spacing:-.01em;color:var(--fg);
+  transform-origin:0 100%;animation:numGrow 1.04s linear .22s both;will-change:transform,opacity;
 }
 .cover__unit{
   font-family:var(--font-display);font-weight:900;
   font-size:clamp(2.1rem,8.6vw,4.6rem);line-height:1;color:#F5B82E;
   padding-bottom:clamp(12px,3vh,34px);
+  transform-origin:0 100%;animation:unitIn .46s var(--ease) 1.1s both;
 }
 .cover__title{
   font-family:var(--font-display);font-weight:900;
@@ -182,7 +199,7 @@ h1{
   margin-top:clamp(8px,1.8vh,20px);color:var(--fg);
 }
 .cover__sub{margin-top:clamp(12px,2.4vh,26px);font-size:clamp(.92rem,1.2vw,1.08rem);line-height:1.7;color:var(--sub);max-width:30em}
-.cover__sub b{font-family:var(--font-num);font-weight:700;font-size:1.5em;color:#F5B82E;margin:0 .1em;letter-spacing:.02em}
+.cover__sub b{font-family:var(--font-num);font-weight:700;font-size:1.5em;color:#F5B82E;margin:0 .1em;letter-spacing:.02em;display:inline-block;animation:emPop .56s cubic-bezier(.16,.86,.28,1.14) 1.18s both}
 .cover__cast{position:relative;z-index:2;flex:none;margin-top:clamp(12px,2.2vh,26px)}
 .cover__cast-lab{font-weight:800;font-size:10px;letter-spacing:.2em;opacity:.62;margin-bottom:.65em}
 .cover__cast-row{display:flex;flex-wrap:wrap;gap:5px;max-width:min(100%,760px)}
@@ -252,7 +269,9 @@ h1{
 }
 .wall__no{font-family:var(--font-num);font-weight:700;font-size:.95rem;letter-spacing:.04em;opacity:.48}
 .wall__name{font-family:var(--font-display);font-weight:900;font-size:clamp(1.02rem,3.5vw,1.35rem);line-height:1.2;white-space:nowrap}
-.wall__val{font-family:var(--font-num);font-weight:700;font-size:clamp(1.55rem,5.4vw,2.05rem);line-height:.9;letter-spacing:.01em;white-space:nowrap}
+.wall__val{font-family:var(--font-num);font-weight:700;font-size:clamp(1.55rem,5.4vw,2.05rem);line-height:.9;letter-spacing:.01em;white-space:nowrap;opacity:0;transform-origin:0 100%}
+.wall.in .wall__val{animation:valGrow .62s cubic-bezier(.16,.86,.28,1.15) calc(.08s + var(--i,0) * 24ms) both}
+@keyframes valGrow{0%{opacity:0;transform:translateY(.22em) scale(.58)}42%{opacity:1}100%{opacity:1;transform:none}}
 .wall__val small{font-family:var(--font-sans);font-weight:800;font-size:.36em;letter-spacing:.04em;margin-left:.25em;opacity:.68}
 .wall__bar{grid-column:2 / 4;display:block;height:3px;background:rgba(22,19,15,.1);margin-top:6px;overflow:hidden}
 .wall__bar i{display:block;height:100%;width:var(--w,10%);background:#16130F;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.15s var(--ease);transition-delay:calc(var(--i,0) * 16ms)}
@@ -347,7 +366,7 @@ h1{
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .vis .g,.vis .fade,.figure .num{opacity:1 !important;transform:none !important;animation:none !important}
+  .vis .g,.vis .fade,.figure .num,.figure .unit,.analogy b,.cover__29,.cover__unit,.cover__sub b,.wall__val{opacity:1 !important;transform:none !important;animation:none !important}
   .cue i{animation:none !important}
   .wall__bar i{transform:none !important;transition:none !important}
   *,*::before,*::after{transition-duration:.001ms !important}
