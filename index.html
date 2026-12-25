@@ -3,532 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FD事业T · 2026 年度数据回顾｜换把尺子量一遍</title>
-<meta name="description" content="FD事业T 的 2026：29 种食物，8 把尺子。2.53 亿片饼干＝苏州⇄北京往返 5.75 趟；猪肉牛肉＝147 头大象；鸡蛋一天一枚要吃 55,249 年。">
+<title>FD事业T · 2026 年度数据回顾｜29 种食物，一屏一位主角</title>
+<meta name="description" content="FD事业T 的 2026：29 个品类，29 个生活类比，一屏一位主角。饼干首尾相接等于苏州到北京往返 5.75 趟；29 摞全部叠起来，约 600 座珠峰。">
 <meta name="theme-color" content="#E03B27">
 <meta property="og:title" content="FD事业T · 2026 年度数据回顾">
-<meta property="og:description" content="29 种食物，8 把尺子。换一个尺度，把这一年的数字重新量一遍。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%23E03B27'/%3E%3Cpath d='M32 10c6-6 14-6 16-2-4 4-10 6-16 2z' fill='%232E6B45'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');</script>
+<meta property="og:description" content="29 种食物，一屏一位主角。每一屏只讲一个数。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E03B27'/%3E%3Ctext x='32' y='45' font-size='34' font-family='serif' font-weight='900' text-anchor='middle' fill='%23FFF8EA'%3E29%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
-
 <main>
 
   <!-- ============================== 封面 ============================== -->
-  <section class="cover" id="top" data-scene="cover" aria-label="封面">
-    <div class="cover__bar">
+  <section class="screen cover" id="cover" data-tone="tomato" aria-label="封面">
+    <header class="top">
       <span class="brand">FD事业T</span>
-      <span class="cover__meta">2026 年度数据回顾 · ANNUAL REVIEW</span>
-      <span class="cover__no">NO. 29 / 2026</span>
-    </div>
-
-    <div class="cover__year" aria-hidden="true">2026</div>
-
-    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <g class="badge__ring">
-        <defs>
-          <path id="badgePath" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/>
-        </defs>
-        <text><textPath href="#badgePath" startOffset="0">FD事业T · 2026 年度数据回顾 · 29 FOODS · 8 RULERS · </textPath></text>
-      </g>
-      <circle cx="100" cy="100" r="47" fill="var(--yolk)"/>
-      <text class="badge__core" x="100" y="98" text-anchor="middle">2026</text>
-      <text class="badge__sub" x="100" y="116" text-anchor="middle">年度回顾</text>
-    </svg>
+      <span class="top-meta">2026 年度数据回顾</span>
+      <span class="idx">29 / 29</span>
+    </header>
 
     <div class="cover__body">
-      <p class="kicker" data-io="fade">这一年，从我们手里经过的</p>
-      <div class="cover__figure">
-        <span class="num" data-count="26065193">26,065,193</span>
+      <p class="kicker">这一年，从我们手里经过的</p>
+      <div class="cover__count">
+        <span class="cover__29">29</span>
+        <span class="cover__unit">种食物</span>
       </div>
-      <div class="cover__under">
-        <span class="unit-chip">千克</span>
-        <p class="cover__sub">够全苏州约 <em>1,296 万人</em>，<span class="nw">每人拎 <em>4 斤</em>。</span></p>
-      </div>
-      <p class="cover__lede" data-io="fade">29 种食物，8 把尺子。往下滑，换着量。</p>
+      <h1 class="cover__title">一屏，<br>一位主角。</h1>
+      <p class="cover__sub">29 个品类，29 种生活类比，每屏只讲一个数。全部摞起来——约 <b>600</b> 座珠峰。</p>
     </div>
 
-    <div class="cover__foot">
-      <div class="chips">
-        <span class="chip"><b>8</b>把尺子</span>
-        <span class="chip"><b>29</b>种食物</span>
-        <span class="chip"><b>13</b>出海 · <b>16</b>上桌</span>
+    <div class="cover__cast" aria-hidden="true">
+      <p class="cover__cast-lab">演员表 · 29 位</p>
+      <div class="cover__cast-row">
+        <span>片</span><span>斤</span><span>缸</span><span>袋</span><span>袋</span><span>顿</span><span>块</span><span>车</span><span>柜</span><span>片</span>
+        <span>片</span><span>桶</span><span>颗</span><span>升</span><span>个</span><span>碗</span><span>粒</span><span>勺</span><span>瓶</span><span>盒</span>
+        <span>只</span><span>只</span><span>根</span><span>个</span><span>枚</span><span>头</span><span>卷</span><span>根</span><span>个</span>
       </div>
-      <a class="cue" href="#road"><i>↓</i>从第一把尺子开始</a>
     </div>
+
+    <a class="cue" href="#s01"><i>↓</i>往下滑，从第 1 位开始</a>
   </section>
 
-  <!-- ============================== 尺一 · 路 ============================== -->
-  <section class="scene road" id="road" data-scene="road">
-    <div class="scene__inner pad">
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">尺一 · 路</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>2.53 亿片饼干首尾相接，</span></span>
-          <span class="line" style="--i:1"><span>能从苏州到北京</span></span>
-          <span class="line" style="--i:2"><span>跑几个来回？</span></span>
-        </h2>
-      </header>
+  <!-- 29 个品类屏由 assets/app.js 生成 -->
+  <div id="screens"></div>
 
-      <div class="road" data-io="fade">
-        <div class="road__cities">
-          <span><i></i>苏州</span>
-          <span><i></i>北京</span>
+  <!-- ============================== 汇总 ============================== -->
+  <section class="summary" id="summary" aria-label="汇总">
+    <section class="screen sumhero" data-tone="night">
+      <section class="field" id="sumField">
+        <header class="top">
+          <span class="brand">FD事业T</span>
+          <span class="top-meta">2026 年度数据回顾 · 汇总</span>
+          <span class="idx">29 → 1</span>
+        </header>
+        <div class="headline">
+          <p class="kicker">29 摞，全部叠起来</p>
+          <h2 class="sum__title">摞成一座<br>珠峰。</h2>
         </div>
-        <div class="road__strip" aria-hidden="true">
-          <i class="road__fill"></i>
+        <svg class="vis" id="sumVis" aria-hidden="true"></svg>
+        <span class="sum__everest">珠峰 8,848.86 米 ＝ 1 座</span>
+      </section>
+
+      <section class="meta sum__meta">
+        <div class="meta__lab">
+          <span>29 摞摞高相加 · 5,311.5 公里</span>
         </div>
-        <p class="road__scale"><span>0</span><span>高铁单程 1,318 公里</span><span>往返 ×5.75</span></p>
-      </div>
-
-      <div class="punch">
-        <span class="num punch__num" data-count="5.75" data-dec="2">5.75</span>
-        <span class="punch__unit">趟往返</span>
-      </div>
-
-      <p class="scene__copy" data-io>
-        252,652,000 片饼干，一片按 6 厘米，首尾相接是 <b>15,159 公里</b>——苏州到北京高铁单程 1,318 公里，正好来回 <b>5.75 趟</b>。
-      </p>
-
-      <div class="stickers" data-io style="--d:120ms">
-        <span class="sticker">单程能跑 <b>11.5</b> 趟</span>
-        <span class="sticker">叠起来 <b>1,010.6</b> 公里 ≈ <b>3,349</b> 座东方之门</span>
-        <span class="sticker">平均每秒下线 <b>8</b> 片</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== 尺二 · 节拍 ============================== -->
-  <section class="scene beat" id="beat" data-scene="beat">
-    <div class="scene__inner pad">
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">尺二 · 节拍</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>不用等明天，</span></span>
-          <span class="line" style="--i:1"><span>就在这一秒。</span></span>
-        </h2>
-      </header>
-
-      <p class="beat__lead" data-io><span class="nw">你盯着这一屏的 <b><span id="beatSecs">0</span> 秒</b>里，</span><br>FD事业T 又做出了——</p>
-
-      <ul class="beat__list" id="beatList">
-        <li class="beat__row" data-kind="live" data-rate="8.012">
-          <div class="beat__who"><span class="beat__name">饼干</span><span class="beat__rate">每秒 8 片</span></div>
-          <div class="beat__out"><span class="beat__plus">＋</span><b class="beat__live">8</b><span class="beat__unit">片</span></div>
-        </li>
-        <li class="beat__row" data-kind="live" data-rate="0.6394">
-          <div class="beat__who"><span class="beat__name">鸡蛋</span><span class="beat__rate">每 1.56 秒 1 枚</span></div>
-          <div class="beat__out"><span class="beat__plus">＋</span><b class="beat__live">1</b><span class="beat__unit">枚</span></div>
-        </li>
-        <li class="beat__row" data-kind="live" data-rate="0.2065">
-          <div class="beat__who"><span class="beat__name">包装面＋拉面</span><span class="beat__rate">每 4.84 秒 1 袋</span></div>
-          <div class="beat__out"><span class="beat__plus">＋</span><b class="beat__live">0</b><span class="beat__unit">袋</span></div>
-        </li>
-        <li class="beat__row beat__row--slow" data-kind="pulse" data-period="25.7">
-          <div class="beat__who"><span class="beat__name">鸡</span><span class="beat__rate">每 25.7 秒 1 只</span></div>
-          <div class="beat__out"><span class="beat__wait">下一只还有 <b>25.7</b> 秒</span></div>
-          <div class="beat__meter"><i></i></div>
-        </li>
-        <li class="beat__row beat__row--slow" data-kind="pulse" data-period="14.4">
-          <div class="beat__who"><span class="beat__name">水果</span><span class="beat__rate">每 14.4 秒 1 个</span></div>
-          <div class="beat__out"><span class="beat__wait">下一个还有 <b>14.4</b> 秒</span></div>
-          <div class="beat__meter"><i></i></div>
-        </li>
-      </ul>
-
-      <p class="beat__day" data-io>按一天算：<b>692,197</b> 片饼干、<b>55,249</b> 枚鸡蛋、<b>17,839</b> 袋面、<b>3,365</b> 只鸡、<b>6,001</b> 个水果。</p>
-    </div>
-  </section>
-
-  <!-- ============================== 尺三 · 高度 ============================== -->
-  <section class="pin pin--height" id="height" data-pin="height" aria-label="尺三 高度">
-    <div class="pin__stage">
-      <div class="pin__head pad">
-        <p class="ruler-tag">尺三 · 高度</p>
-        <h2 class="scene__title">一摞一摞，<br>往上叠。</h2>
-      </div>
-
-      <div class="height__body pad">
-        <div class="height__rail" aria-hidden="true">
-          <div class="height__line">
-            <i class="height__fill"></i>
-            <b class="height__lift">读数</b>
-          </div>
-          <span class="height__ground">地面 0 米</span>
+        <div class="figure">
+          <span class="num" id="sumNum">600.2</span>
+          <span class="unit">座珠峰</span>
         </div>
+        <p class="analogy">＝ 把 <b>29</b> 摞食物从地面一直摞到太空边缘</p>
+        <p class="foot">每类按各自单体或包装厚度估算 · 最高一摞饼干 114.2 座，最低猪肉 0.35 座 · 29 行明细见下方山谱</p>
+      </section>
+    </section>
 
-        <div class="height__stations" id="heightStations">
-          <article class="hs is-on" data-i="0">
-            <p class="hs__tag">先立两把参照尺</p>
-            <div class="hs__fig"><span class="num" style="--k:42">301.8</span><span class="unit">米</span></div>
-            <h3 class="hs__name">东方之门</h3>
-            <p class="hs__copy">苏州地标，两座塔楼在 301.8 米高空连成一道门。先把它记成「1 座」。</p>
-          </article>
-
-          <article class="hs" data-i="1">
-            <p class="hs__tag">参照尺 · 约 29.3 座东方之门</p>
-            <div class="hs__fig"><span class="num" style="--k:30">8,848.9</span><span class="unit">米</span></div>
-            <h3 class="hs__name">珠穆朗玛峰</h3>
-            <p class="hs__copy">地球上最高的地方。接下来，看这一年的食物怎么把它比下去。</p>
-          </article>
-
-          <article class="hs" data-i="2">
-            <p class="hs__tag">面粉 · 74,915 袋（25 千克装）</p>
-            <div class="hs__fig"><span class="num" data-late data-count="8990" style="--k:38">8,990</span><span class="unit">米</span></div>
-            <h3 class="hs__name">一袋一袋往上摞</h3>
-            <p class="hs__copy">一袋按 12 厘米厚，比珠峰还高 <b>141 米</b>。全蒸成二两的馒头，是 <b>18,728,850 个</b>。</p>
-          </article>
-
-          <article class="hs" data-i="3">
-            <p class="hs__tag">牛奶 · 6,369,216 盒（250 克装）</p>
-            <div class="hs__fig"><span class="num" data-late data-count="414" style="--k:62">414</span><span class="unit">公里</span></div>
-            <h3 class="hs__name">一盒一盒往上摞</h3>
-            <p class="hs__copy">一盒按 6.5 厘米厚，摞起来约 <b>46.8 座珠峰</b>。每人每天一盒，够 17,450 人喝一年。</p>
-          </article>
-
-          <article class="hs" data-i="4">
-            <p class="hs__tag">饼干 · 252,652,000 片</p>
-            <div class="hs__fig"><span class="num" data-late data-count="1010.6" data-dec="1" style="--k:34">1,010.6</span><span class="unit">公里</span></div>
-            <h3 class="hs__name">一片一片往上摞</h3>
-            <p class="hs__copy">一片按 4 毫米厚，约 <b>3,349 座东方之门</b> 叠在一起。平铺开来更长：15,159 公里。</p>
-          </article>
-        </div>
-
-        <ol class="height__index" id="heightIndex" aria-hidden="true">
-          <li><b>301.8 米</b>东方之门</li>
-          <li><b>8,848.9 米</b>珠穆朗玛峰</li>
-          <li><b>8,990 米</b>面粉 · 74,915 袋</li>
-          <li><b>414 公里</b>牛奶 · 6,369,216 盒</li>
-          <li><b>1,010.6 公里</b>饼干 · 252,652,000 片</li>
-        </ol>
+    <section class="wall" id="wall">
+      <div class="wall__head">
+        <p class="wall__kicker">山谱 · 29 摞各自的座数</p>
+        <h3 class="wall__title">谁才是那根<br>最高的柱子？</h3>
       </div>
+      <ol class="wall__grid" id="wallGrid"></ol>
+    </section>
 
-      <p class="height__note pad">示意刻度 · 不按比例 · 厚度均为估算</p>
-    </div>
-  </section>
-
-  <!-- ============================== 尺四 · 液位 ============================== -->
-  <section class="pin pin--liquid" id="liquid" data-pin="liquid" aria-label="尺四 液位">
-    <div class="pin__stage">
-      <div class="pin__head pad">
-        <p class="ruler-tag">尺四 · 液位</p>
-        <h2 class="scene__title">倒进瓶里，<br>看液面爬到哪儿。</h2>
-      </div>
-
-      <div class="liquid__body pad">
-        <div class="bottle" aria-hidden="true">
-          <div class="bottle__cap"></div>
-          <div class="bottle__neck"></div>
-          <div class="bottle__body">
-            <div class="liquid">
-              <svg class="liquid__wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0,20 Q50,2 100,20 T200,20 T300,20 T400,20 V40 H0 Z"/></svg>
-            </div>
-            <span class="bottle__scale"></span>
-          </div>
-        </div>
-
-        <div class="liquid__info">
-          <p class="liquid__kicker">非出口 · 食用油</p>
-          <p class="liquid__total"><b>3,625,282</b> 升</p>
-          <div class="liquid__punch">
-            <span class="num" data-count="18126">18,126</span>
-            <span class="punch__unit">个浴缸</span>
-          </div>
-          <p class="scene__copy">按一个浴缸 200 升算。换成 5 升油桶是 <b>725,056 桶</b>；换成标准泳池（50×25×2 米）是 <b>1.45 个</b>；用 30 吨油罐车拉，要 <b>121 辆</b>。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== 尺五 · 天平 ============================== -->
-  <section class="scene scale" id="scale" data-scene="scale">
-    <div class="scene__inner pad">
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">尺五 · 天平</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>一年吃掉的猪和牛，</span></span>
-          <span class="line" style="--i:1"><span>和多少头大象一样沉？</span></span>
-        </h2>
-      </header>
-
-      <div class="scale__stage" data-io="scale">
-        <div class="scale__beam" aria-hidden="true">
-          <span class="scale__arm"></span>
-          <div class="scale__pan scale__pan--meat">
-            <span class="scale__pan-label">猪肉＋牛肉</span>
-            <span class="scale__pan-val">880 吨</span>
-          </div>
-          <div class="scale__pan scale__pan--ele">
-            <span class="scale__pan-label">大象</span>
-            <span class="scale__pan-val">147 头</span>
-          </div>
-        </div>
-        <div class="scale__post" aria-hidden="true"></div>
-        <div class="scale__base" aria-hidden="true"></div>
-      </div>
-
-      <div class="punch punch--scale">
-        <span class="num punch__num punch__num--sm" data-count="147">147</span>
-        <span class="punch__unit">头大象</span>
-      </div>
-      <p class="scene__copy" data-io>猪肉 7,635 头、763.5 吨，约 <b>127 头大象</b>；牛肉 233,072 斤、116.5 吨，约 <b>19 头大象</b>。合在一起 880 吨，刚好压平 <b>147 头大象</b>（每头按 6 吨算）。</p>
-      <p class="scale__foot" data-io>猪肉平均每天 21 头；牛肉按 10 克一卷肥牛，能切 <b>11,653,595 卷</b>。</p>
-    </div>
-  </section>
-
-  <!-- ============================== 尺六 · 一只鸡 ============================== -->
-  <section class="scene hen" id="hen" data-scene="hen">
-    <div class="scene__inner pad">
-      <div class="hen__glyph" aria-hidden="true">鸡</div>
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">尺六 · 一只鸡</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>一只鸡，从头到脚，</span></span>
-          <span class="line" style="--i:1"><span>都没闲着。</span></span>
-        </h2>
-      </header>
-
-      <div class="hen__fig">
-        <span class="num" data-count="1228286">1,228,286</span><span class="unit">只</span>
-      </div>
-      <p class="scene__copy hen__copy" data-io>鸡腿 1,207,063 只（2,414,126 个 ÷ 每只鸡 2 个）＋ 整鸡 21,223 只。平均每 <b>26 秒</b> 1 只，一天 <b>3,365 只</b>。</p>
-
-      <ol class="hen__parts">
-        <li data-io style="--d:0ms">
-          <span class="hen__no">①</span>
-          <div class="hen__main"><p class="hen__k">整鸡</p><p class="hen__v">21,223<small>只</small></p></div>
-          <p class="hen__n">原表单位就是「只」</p>
-        </li>
-        <li data-io style="--d:70ms">
-          <span class="hen__no">②</span>
-          <div class="hen__main"><p class="hen__k">鸡腿</p><p class="hen__v">1,207,063<small>只</small></p></div>
-          <p class="hen__n">2,414,126 个，每只鸡 2 个</p>
-        </li>
-        <li data-io style="--d:140ms">
-          <span class="hen__no">③</span>
-          <div class="hen__main"><p class="hen__k">鸡翅</p><p class="hen__v">640,340<small>个</small></p></div>
-          <p class="hen__n">翅根 496,560 个 ＋ 翅中 143,780 个</p>
-        </li>
-        <li data-io style="--d:210ms">
-          <span class="hen__no">④</span>
-          <div class="hen__main"><p class="hen__k">鸡肉制品</p><p class="hen__v">1,279,978<small>袋</small></p></div>
-          <p class="hen__n">639,989 千克，按 500 克一袋：唐扬鸡块、唐扬串</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============================== 尺七 · 时间 ============================== -->
-  <section class="pin pin--time" id="time" data-pin="time" aria-label="尺七 时间">
-    <div class="pin__stage">
-      <div class="pin__head pad">
-        <p class="ruler-tag">尺七 · 时间</p>
-        <h2 class="scene__title">一天一枚鸡蛋，<br>要吃多久？</h2>
-      </div>
-
-      <div class="time__main pad">
-        <div class="time__left">
-          <p class="time__label">20,165,763 枚鸡蛋，一个人一天一枚，还剩</p>
-          <div class="time__clock"><span class="num" id="timeYears" style="--k:28">55,249</span><span class="unit">年</span></div>
-          <p class="time__note" id="timeNote">起点是 5 万多年前的旧石器时代，离山顶洞人还差着 2 万多年。</p>
-          <ul class="time__facts">
-            <li>每 <b>1.56 秒</b>就有一枚下线</li>
-            <li>一人一天一枚，够 <b>55,249 人</b>吃一年</li>
-            <li>60 克一枚，合 <b>1,209,946 千克</b></li>
-          </ul>
-        </div>
-
-        <div class="time__railwrap" aria-hidden="true">
-          <div class="time__rail">
-            <i class="time__fill"></i>
-            <b class="time__egg"></b>
-          </div>
-          <ul class="time__marks">
-            <li style="--y:0%"><b>5.5 万年前</b><span>旧石器时代</span></li>
-            <li style="--y:45.7%"><b>3 万年前</b><span>山顶洞人</span></li>
-            <li style="--y:100%"><b>今天</b><span>2026</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== 尺八 · 果园 ============================== -->
-  <section class="scene orchard" id="orchard" data-scene="orchard">
-    <div class="scene__inner pad">
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">尺八 · 果园</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>香蕉连成线，</span></span>
-          <span class="line" style="--i:1"><span>苹果摞成塔。</span></span>
-        </h2>
-      </header>
-
-      <div class="orchard__grid">
-        <article class="od od--banana" data-io>
-          <p class="od__name">香蕉</p>
-          <div class="od__fig"><span class="num" data-count="1209023">1,209,023</span><span class="unit">个</span></div>
-          <div class="od__chain" aria-hidden="true">
-            <svg viewBox="0 0 360 56" preserveAspectRatio="none">
-              <path d="M4,42 Q22,8 40,42 T76,42 T112,42 T148,42 T184,42 T220,42 T256,42 T292,42 T328,42 T356,42" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 10"/>
-            </svg>
-          </div>
-          <p class="od__punch"><b>229.7</b> 公里</p>
-          <p class="od__copy">一根按 19 厘米首尾相连，约等于 <b>苏州⇄上海往返 1.15 趟</b>（按往返 200 公里）。每天 3,312 根。</p>
-        </article>
-
-        <article class="od od--apple" data-io style="--d:120ms">
-          <p class="od__name">苹果</p>
-          <div class="od__fig"><span class="num" data-count="981489">981,489</span><span class="unit">个</span></div>
-          <div class="od__tower" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <p class="od__punch"><b>73.6</b> 公里</p>
-          <p class="od__copy">一个按 7.5 厘米往上摞，约 <b>8.3 座珠峰</b> 高。每天 2,689 个。</p>
-        </article>
-      </div>
-
-      <div class="orchard__sum" data-io>
-        <p class="orchard__total">合在一起：<span class="num" data-count="2190512">2,190,512</span><span class="unit">个</span></p>
-        <p class="orchard__note">平均每天 6,001 个，约每 14.4 秒一个。另有冷冻水果 282,000 斤，按 250 克一包，是 <b>564,000 包</b>冷冻莓果。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== 后厨 · 小票 ============================== -->
-  <section class="scene till" id="till" data-scene="till">
-    <div class="scene__inner pad">
-      <header class="scene__head">
-        <p class="ruler-tag" data-io="fade">后厨 · 最后一单</p>
-        <h2 class="scene__title" data-io="mask">
-          <span class="line" style="--i:0"><span>剩下 12 样，</span></span>
-          <span class="line" style="--i:1"><span>全打在这张单子上。</span></span>
-        </h2>
-      </header>
-
-      <div class="receipt" data-io>
-        <div class="receipt__head">
-          <p class="receipt__brand">FD事业T</p>
-          <p>2026 年度结算单 · 后厨联</p>
-          <p class="receipt__meta">出口 13 种 · 非出口 16 种 · 共 29 种</p>
-        </div>
-
-        <ul class="receipt__list">
-          <li>
-            <div class="r__line"><span class="r__name">冷冻蔬菜 <em>土豆、白菜、西葫芦</em></span><span class="r__num">13,725,478<small>斤</small></span></div>
-            <p class="r__sub">6,862,739 千克 · 够 12,535 个三口之家吃一年（每人每天 1 斤）</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">泡菜</span><span class="r__num">7,174,628<small>斤</small></span></div>
-            <p class="r__sub">3,587,314 千克 · 100 斤一缸，能腌 71,746 缸</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">粉条</span><span class="r__num">5,823,960<small>斤</small></span></div>
-            <p class="r__sub">2,911,980 千克 · 一顿二两，够 29,119,800 顿</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">大米</span><span class="r__num">3,218,098<small>斤</small></span></div>
-            <p class="r__sub">1,609,049 千克 · 每人每天半斤，够 17,633 人吃一年</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">速冻点心类 <em>土豆饼、薯饼、面饼</em></span><span class="r__num">2,806,726<small>斤</small></span></div>
-            <p class="r__sub">1,403,363 千克 · 一斤装一袋，正好 2,806,726 袋</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">鱼肉制品 <em>鱼豆腐、虾串</em></span><span class="r__num">2,396,800<small>斤</small></span></div>
-            <p class="r__sub">1,198,400 千克 · 250 克一包，4,793,600 包</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">鱼排 <em>鳕鱼排</em></span><span class="r__num">1,037,240<small>斤</small></span></div>
-            <p class="r__sub">518,620 千克 · 100 克一片，5,186,200 片</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">虾排</span><span class="r__num">1,035,600<small>斤</small></span></div>
-            <p class="r__sub">517,800 千克 · 100 克一片，5,178,000 片</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">出口用油</span><span class="r__num">799,600<small>斤</small></span></div>
-            <p class="r__sub">399,800 千克 · 每人每天 30 克，够 36,511 人吃一年</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">盐</span><span class="r__num">245,938<small>斤</small></span></div>
-            <p class="r__sub">122,969 千克 · 每人每天 5 克，够 67,380 人吃一年</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">白糖</span><span class="r__num">227,731<small>斤</small></span></div>
-            <p class="r__sub">113,866 千克 · 一勺 10 克，能舀 11,386,570 勺</p>
-          </li>
-          <li>
-            <div class="r__line"><span class="r__name">酱油</span><span class="r__num">226,084<small>斤</small></span></div>
-            <p class="r__sub">113,042 千克 · 一勺 15 克，能舀 7,536,125 勺</p>
-          </li>
-        </ul>
-
-        <div class="receipt__total"><span>合计</span><span>29 / 29 种到齐 ✓</span></div>
-        <div class="receipt__foot">
-          <svg class="receipt__barcode" id="barcode" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <span>NO. 2026-1225 · FD事业T</span>
-        </div>
-        <div class="receipt__stamp" aria-hidden="true">已核对<b>2026</b></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== 尾声 ============================== -->
-  <section class="finale" id="finale">
-    <div class="pad">
-      <p class="ruler-tag" data-io="fade">量完了</p>
-      <h2 class="scene__title finale__title" data-io="mask">
-        <span class="line" style="--i:0"><span>尺子收起来，</span></span>
-        <span class="line" style="--i:1"><span>明年再量。</span></span>
-      </h2>
-      <p class="finale__copy" data-io>29 种食物，8 把尺子，一个 FD事业T 的 2026。数字没有变，只是换了个活法被看见。</p>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__row" style="--dur:66s">
-          <div class="ticker__track" id="tickA"></div>
-        </div>
-        <div class="ticker__row ticker__row--rev" style="--dur:78s">
-          <div class="ticker__track" id="tickB"></div>
-        </div>
-      </div>
-
-      <details class="notes" data-io>
-        <summary>口径与估算说明</summary>
+    <section class="notes" id="notes">
+      <details>
+        <summary>口径与估算说明 · 29 条全在这里</summary>
         <ol>
-          <li>数据来自《年度数据_精简.xlsx》：1 张表、29 个品类、无隐藏行列、无合计行。页面未改动任何原始数值，小数四舍五入展示。</li>
-          <li><b>「千克 → 斤」按 1 千克 = 2 斤换算。</b>封面 26,065,193 千克只合计以千克计的 21 个品类；不含饼干（片）、包装面与拉面（袋）、鸡腿、翅根、翅中（个）、整鸡（只）及按升计的食用油 3,625,282 升。</li>
-          <li>原表已有换算：鸡蛋 60 克/枚、猪肉 200 斤/头（白条猪）、香蕉 160 克/个、苹果 180 克/个、1 只鸡 = 2 个鸡腿（原表公式 E22/2）、整鸡原单位即为「只」。</li>
-          <li><b>出口的「油」按千克计（399,800 千克），非出口的「油」按升计（3,625,282 升）</b>，同名不同单位，分开统计，未相加。</li>
-          <li>城市与地标：苏州常住人口按约 1,296 万人计；苏州北—北京南高铁里程按 1,318 公里、苏州—上海往返按 200 公里、东方之门高 301.8 米、珠峰 8,848.86 米。</li>
-          <li>为方便体会份量而做的估算（非统计口径）：饼干直径 6 厘米、厚 4 毫米；一袋面粉 25 千克、袋厚 12 厘米；牛奶一盒 250 克、盒厚 6.5 厘米；香蕉一根 19 厘米；苹果一个 7.5 厘米；大象一头 6 吨；浴缸 200 升；泳池 50×25×2 米；油罐车 30 吨；馒头二两（100 克）一个；一顿粉条二两；速冻点心、鸡肉制品一袋 500 克；鱼肉制品、冷冻水果一包 250 克；鱼排、虾排一片 100 克；肥牛一卷 10 克、一桌 8 人；每人每天蔬菜 1 斤、大米半斤、盐 5 克、油 30 克；糖一勺 10 克、酱油一勺 15 克。</li>
-          <li>「每秒 / 每天」按 2026 年 365 天、31,536,000 秒为基数；节拍场景的实时数字按进入该屏后的停留时长推算，仅作演示。</li>
+          <li><b>数据：</b>来自《年度数据_精简.xlsx》：1 张表、29 个品类、无隐藏行列、无合计行；页面未改动任何原始数值，小数按四舍五入展示；<b>1 千克 = 2 斤</b>。出口的「油」按千克计（399,800 千克），非出口的「油」按升计（3,625,282 升），同名不同单位，分开统计。</li>
+          <li><b>主类比参数（29 条，均为便于理解的体感估算）：</b>饼干 一片直径 6 厘米、厚 4 毫米；冷冻蔬菜 蓝鲸按 150 吨/头；泡菜 100 斤/缸；包装面 一袋平铺约 0.036 平方米、小面馆一天卖 100 袋；拉面 一袋平铺约 0.036 平方米；粉条 一顿二两（100 克）、一人一天三顿；速冻点心 50 克/块、8 厘米/块、操场 400 米一圈；鱼肉制品 25 吨/车；鸡肉制品 26 吨/40 尺柜；鱼排 100 克/片、1.5 厘米/片、卡门线按 100 公里；虾排 100 克/片、约 10×10 厘米、篮球场 28×15 米；出口用油 0.92 千克/升、5 升/桶；冷冻水果 2.5 克/颗；食用油 泳池 50×25×2 米、浴缸 200 升；面粉 馒头 100 克/个、25 千克/袋；大米 一碗二两米、每人每天半斤；盐 每人每天 5 克；白糖 一勺 10 克；酱油 1.2 千克/升、500 毫升/瓶；牛奶 250 克/盒、奶牛年产奶按 10 吨；鸡腿 每列高铁 8 节编组 576 座、每人 2 只；整鸡 苏州常住人口约 1,296 万；翅根 5 厘米/个、半程马拉松 21.0975 公里；翅中 每人 2 个、鸟巢 80,000 座；鸡蛋 60 克/枚、一人一天一枚；猪肉 200 斤/头（白条猪）、大象 6 吨/头、肥牛 10 克/卷、一桌 8 人；香蕉 19 厘米/根、金鸡湖环湖按约 14 公里；苹果 7.5 厘米/个、上海中心大厦 632 米。</li>
+          <li><b>汇总摞高参数（29 条，单片/单件/单包装厚度）：</b>饼干 4 毫米；冷冻蔬菜 1 千克装 10 厘米；泡菜 100 斤缸 0.6 米；包装面 5 厘米/袋；拉面 5 厘米/袋；粉条 500 克一捆 4 厘米；速冻点心 500 克一袋 4 厘米；鱼肉制品 250 克一包 6 厘米；鸡肉制品 500 克一袋 6 厘米；鱼排 100 克一片 1.5 厘米；虾排 100 克一片 1.5 厘米；出口用油 5 升桶 0.3 米；冷冻水果 250 克一包 6 厘米；食用油 5 升桶 0.3 米；面粉 25 千克一袋 0.12 米；大米 10 千克一袋 0.15 米；盐 1 千克装 0.12 米；白糖 1 千克装 0.12 米；酱油 500 毫升瓶 0.28 米；牛奶 250 克盒 0.065 米；鸡腿 0.15 米；整鸡 0.38 米；翅根 0.06 米；翅中 0.055 米；鸡蛋 0.042 米；猪肉 白条猪按 0.4 米；牛肉 500 克盒 0.06 米；香蕉 0.19 米；苹果 0.075 米。</li>
+          <li><b>参考值：</b>珠穆朗玛峰 8,848.86 米；苏州—北京单程约 1,318 公里；苏州—上海往返按 200 公里；东方之门 301.8 米；上海中心大厦 632 米；标准足球场 7,140 平方米（105×68 米）；半程马拉松 21.0975 公里；苏州常住人口按约 1,296 万人；卡门线（太空边缘）按 100 公里；金鸡湖环湖步道约 14 公里；鸟巢 80,000 个座位。</li>
+          <li><b>原表自带换算：</b>鸡蛋 60 克/枚、猪肉 200 斤/头、香蕉 160 克/个、苹果 180 克/个、整鸡原单位即为「只」；鸡腿 2,414,126 个出自原表，按 1 只鸡 2 只鸡腿折算，与整鸡 21,223 只相加得 1,228,286 只（供肉类基础换算沿用）。</li>
+          <li><b>随时间：</b>「天 / 年」按 2026 年 365 天计；「每秒一颗」「从 1935 年卖到今天」「从旧石器时代吃到今天」均为按年化速率做的示意说法。全部数值与单价、厚度、容量等假设均为估算，只用于体感对照，不是统计口径。</li>
         </ol>
       </details>
-
-      <div class="finale__sign">
-        <p class="finale__line" data-io="fade">账算完了。<br>明天继续开工。</p>
-        <div class="sign__stamp" aria-hidden="true"><b>2026</b>FD事业T<br>年度数据回顾</div>
-      </div>
-    </div>
+    </section>
 
     <footer class="footer">
       <div class="footer__brand" aria-hidden="true">FD事业T</div>
       <div class="footer__row">
         <span><b>2026 年度数据回顾</b><br>数据来源：年度数据_精简.xlsx</span>
-        <span>29 个品类 · 8 把尺子 · 13 种出海 · 16 种上桌</span>
+        <span>29 个品类 · 29 个生活类比 · 一屏一位主角</span>
         <span>静态页面 · 不收集任何访问数据</span>
       </div>
     </footer>
   </section>
 
 </main>
-
 <script src="assets/app.js" defer></script>
 </body>
 </html>
