@@ -900,44 +900,80 @@
     countUp(num, COUNT_DELAY, COUNT_DUR);
   }
 
-  function paintAll() {
-    screens.forEach(function (s, i) {
-      var d = DATA[i];
-      var field = $('.field', s);
-      var W = field.clientWidth, H = field.clientHeight;
-      if (W < 10 || H < 10) return;
-      var svg = $('.vis', s);
-      var head = $('.headline', s);
-      var safeY = head ? Math.max(120, head.getBoundingClientRect().bottom - field.getBoundingClientRect().top + 10) : H * 0.32;
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var fn = VIS[d.vis];
-      if (fn) svg.innerHTML = fn(W, H, PAL[d.tone], d.glyph, 'v' + i, safeY);
-      fitFigure(s);
-      fitTitle(s);
-    });
+  var paintedCat = [], paintedSum = false;
+
+  function paintScreen(i) {
+    var s = screens[i];
+    if (!s) return false;
+    var d = DATA[i];
+    var field = $('.field', s);
+    var W = field.clientWidth, H = field.clientHeight;
+    if (W < 10 || H < 10) return false;
+    var svg = $('.vis', s);
+    var head = $('.headline', s);
+    var safeY = head ? Math.max(120, head.getBoundingClientRect().bottom - field.getBoundingClientRect().top + 10) : H * 0.32;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var fn = VIS[d.vis];
+    if (fn) svg.innerHTML = fn(W, H, PAL[d.tone], d.glyph, 'v' + i, safeY);
+    fitFigure(s);
+    fitTitle(s);
+    paintedCat[i] = true;
+    return true;
+  }
+  function paintSum() {
     var sf = $('#sumField');
-    if (sf) {
-      var sw = sf.clientWidth, sh = sf.clientHeight;
-      if (sw > 10 && sh > 10) {
-        var svg2 = $('#sumVis');
-        svg2.setAttribute('viewBox', '0 0 ' + sw + ' ' + sh);
-        svg2.innerHTML = SUMMIT(sw, sh, PAL.night);
-        fitFigure($('.sumhero'));
-        fitTitle($('.sumhero'));
-      }
-    }
+    if (!sf) return false;
+    var sw = sf.clientWidth, sh = sf.clientHeight;
+    if (sw < 10 || sh < 10) return false;
+    var svg2 = $('#sumVis');
+    svg2.setAttribute('viewBox', '0 0 ' + sw + ' ' + sh);
+    svg2.innerHTML = SUMMIT(sw, sh, PAL.night);
+    fitFigure($('.sumhero'));
+    fitTitle($('.sumhero'));
+    paintedSum = true;
+    return true;
+  }
+  // 重排/字体就绪时只重画已经画过的屏（未进入过视口的屏保持空壳，等预热观察者）
+  function paintAll() {
+    screens.forEach(function (s, i) { if (paintedCat[i]) paintScreen(i); });
+    if (paintedSum) paintSum();
   }
 
   /* ------------------------------------------------------------------
      OBSERVERS + PROGRESS
      ------------------------------------------------------------------ */
-  if ('IntersectionObserver' in window) {
+  var hasIO = 'IntersectionObserver' in window;
+  if (hasIO) {
+    // 预热：进入视口前 80% 视口高度才生成该屏的 SVG 装置，首屏不再一次性创建 2,300 个字形节点
+    var ioWarm = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.classList.contains('sumhero')) {
+          if (paintedSum || paintSum()) ioWarm.unobserve(el);
+          return;
+        }
+        var i = screens.indexOf(el);
+        if (i >= 0 && (paintedCat[i] || paintScreen(i))) ioWarm.unobserve(el);
+      });
+    }, { rootMargin: '80% 0px 80% 0px' });
+    screens.forEach(function (s) { ioWarm.observe(s); });
+    $('.sumhero') && ioWarm.observe($('.sumhero'));
+
     var ioIn = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          en.target.classList.add('in');
-          armCounts(en.target);
-          ioIn.unobserve(en.target);
+          var t = en.target;
+          // 兜底：若预热观察者尚未画这屏（极快的跳转），入场前当场补画并适配
+          if (t.classList.contains('sumhero')) {
+            if (!paintedSum) paintSum();
+          } else {
+            var ti = screens.indexOf(t);
+            if (ti >= 0 && !paintedCat[ti]) paintScreen(ti);
+          }
+          t.classList.add('in');
+          armCounts(t);
+          ioIn.unobserve(t);
         }
       });
     }, { threshold: 0.22, rootMargin: '0px 0px -4% 0px' });
@@ -960,8 +996,9 @@
       ioWall.observe(wallEl);
     }
   } else {
-    screens.forEach(function (s) { s.classList.add('in'); });
+    screens.forEach(function (s, i) { s.classList.add('in'); paintScreen(i); });
     $('.sumhero') && $('.sumhero').classList.add('in');
+    if ($('.sumhero')) paintSum();
     $('#wall') && $('#wall').classList.add('in');
   }
 
@@ -989,7 +1026,7 @@
     $$('.figure .num').forEach(function (n) {
       if (!n.getAttribute('data-raw')) n.setAttribute('data-raw', n.textContent.trim());
     });
-    paintAll();
+    if (!hasIO) paintAll();
     countUp($('.cover__29'), 0.22, 0.92);
     onScroll();
     window.addEventListener('load', function () { paintAll(); onScroll(); });
