@@ -256,7 +256,7 @@
 
   function updateTime(p) {
     if (!timeSec) return;
-    const years = Math.round(YEAR_TOTAL * (1 - p));
+    const years = p > 0.994 ? 0 : Math.round(YEAR_TOTAL * (1 - p));
     if (years !== lastYears) {
       lastYears = years;
       if (timeYearsEl) timeYearsEl.textContent = years.toLocaleString('en-US');
