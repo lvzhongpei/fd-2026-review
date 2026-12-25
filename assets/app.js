@@ -774,7 +774,7 @@
       var topCls = parseFloat(w[1]) >= 70 ? ' class="top"' : '';
       return '<li' + topCls + ' style="--i:' + i + '"><span class="wall__no">' + pad2(i + 1) + '</span>' +
         '<span class="wall__name">' + w[0] + '</span>' +
-        '<span class="wall__val">' + w[1] + '<small>座</small></span>' +
+        '<span class="wall__val"><span class="wall__num" data-raw="' + w[1] + '">' + w[1] + '</span><small>座</small></span>' +
         '<span class="wall__bar"><i style="--w:' + pct + '%;--i:' + i + '"></i></span></li>';
     }).join('');
   })();
@@ -825,6 +825,11 @@
     num.style.fontSize = '';
     var avail = fig.clientWidth;
     if (!avail) return;
+    // 量宽一律按最终值（滚动计数中当前文字更短，不能拿它当宽度依据）
+    var raw = num.getAttribute('data-raw') || num.textContent;
+    var live = num.textContent;
+    var swapped = false;
+    if (raw && live !== raw) { num.textContent = raw; swapped = true; }
     var gap = parseFloat(getComputedStyle(fig).columnGap) || 0;
     // offsetWidth 为取整后的布局宽度（不受放大动画 transform 影响），留 1.5px 余量防亚像素换行
     var unitExtra = gap + (parseFloat(getComputedStyle(unit).marginLeft) || 0) + unit.offsetWidth + 1.5;
@@ -836,6 +841,7 @@
       fs = fs * (Math.max(40, avail - unitExtra) / w) * 0.985;
       num.style.fontSize = fs.toFixed(2) + 'px';
     }
+    if (swapped) num.textContent = live;
   }
   function fitTitle(scope) {
     if (!scope) return;
@@ -848,6 +854,50 @@
       var fs = parseFloat(getComputedStyle(h).fontSize);
       h.style.fontSize = (fs * (avail / w) * 0.99).toFixed(2) + 'px';
     }
+  }
+
+  /* ------------------------------------------------------------------
+     COUNT-UP · 巨数从 0 滚到目标值（与 CSS 放大动画同时进行）
+     ------------------------------------------------------------------ */
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var COUNT_DELAY = 0.12, COUNT_DUR = 0.92;
+
+  function parseCount(str) {
+    var t = String(str).replace(/[,\s]/g, '');
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    var dot = t.indexOf('.');
+    return { to: parseFloat(t), dec: dot < 0 ? 0 : t.length - dot - 1, raw: String(str).trim() };
+  }
+  function fmtCount(v, dec) {
+    var s = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  }
+  function countUp(el, delay, dur) {
+    if (!el || REDUCED) return;
+    var meta = parseCount(el.getAttribute('data-raw') || el.textContent);
+    if (!meta) return;
+    var token = (el.__cnt || 0) + 1;
+    el.__cnt = token;
+    var start = performance.now() + (delay || 0) * 1000;
+    el.textContent = fmtCount(0, meta.dec);
+    function step(now) {
+      if (el.__cnt !== token) return;
+      if (now < start) { requestAnimationFrame(step); return; }
+      var t = Math.min(1, (now - start) / ((dur || 0.9) * 1000));
+      if (t >= 1) { el.textContent = meta.raw; return; }
+      var e = 1 - Math.pow(1 - t, 4);
+      el.textContent = fmtCount(meta.to * e, meta.dec);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function armCounts(scope) {
+    var num = scope && $('.figure .num', scope);
+    if (!num) return;
+    if (!num.getAttribute('data-raw')) num.setAttribute('data-raw', num.textContent.trim());
+    countUp(num, COUNT_DELAY, COUNT_DUR);
   }
 
   function paintAll() {
@@ -886,6 +936,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           en.target.classList.add('in');
+          armCounts(en.target);
           ioIn.unobserve(en.target);
         }
       });
@@ -899,6 +950,9 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) {
             wallEl.classList.add('in');
+            $$('.wall__num', wallEl).forEach(function (el, i) {
+              countUp(el, 0.08 + i * 0.024, 0.72);
+            });
             ioWall.unobserve(wallEl);
           }
         });
@@ -932,7 +986,11 @@
   });
 
   function init() {
+    $$('.figure .num').forEach(function (n) {
+      if (!n.getAttribute('data-raw')) n.setAttribute('data-raw', n.textContent.trim());
+    });
     paintAll();
+    countUp($('.cover__29'), 0.22, 0.92);
     onScroll();
     window.addEventListener('load', function () { paintAll(); onScroll(); });
     if (document.fonts && document.fonts.ready) {
