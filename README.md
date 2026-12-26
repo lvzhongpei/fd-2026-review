@@ -57,6 +57,14 @@
 - **可读性与对比度**：番茄红底 #E03B27 → #D5321E（米白字 4.12 → 4.62:1）；番茄底副标题与 kicker 改米白；绿底副标题提到 .9；纸底/黄底 kicker 改深砖红（≥4.5:1）；汇总夜间面板强调色改 #FFD35A（大字 3.42:1）；顶部元信息透明度 .55 → .86（番茄底 1.0）；山谱序号、页脚、封面演员表辅助字同步提亮；手机端 10–11.5px 辅助字号各 +0.5–1px。键盘聚焦新增 `:focus-visible` 描边。
 - **元信息**：补 `color-scheme`、`canonical`、`og:url`、`og:type`。
 
+## 性能与兼容补充（2026-12-26，已同步线上）
+
+- **离屏回收装置**：`assets/app.js` 新增 `ioRecycle` 观察者（`rootMargin: 120% 0px 120% 0px`，比预热 80% 更远，避免刚回收又重画）。滚远后清空该屏 SVG 的 `innerHTML`、重置 `paintedCat` / `paintedSum`、重新挂 `ioWarm`；`.in` 不移除且 `ioIn` 已 `unobserve`，回滚看到静止终值，不重播数字滚动。实测 390×844 下滑到底：DOM 峰值 1,480 节点 / SVG 字形峰值 439（优化前滚到底约 3,878）。
+- **iOS 安全区**：`viewport-fit=cover` 已有但 CSS 无 `env()`；在 `@media (max-width:899px) and (orientation:portrait)` 下为 `.field`（顶）、`.meta` / `.cover` / `.wall` / `.notes` / `.footer`（底）补 `env(safe-area-inset-*)`，值均为「原 padding + inset」，inset 为 0 时视觉不变。仍保留 `100svh` 而非 `dvh`，避免地址栏伸缩引起整屏重排。
+- **分享预览图**：新增 `assets/og.png`（1200×630，纯代码绘制：番茄红 + 黄色太阳 + 巨字 29 + 粗宋标题，无外部字体/图片/AI 插画），`index.html` 补 `og:image` / `og:image:width` / `og:image:height` / `og:image:alt` / `og:site_name` / `twitter:card`；OG 地址指向线上绝对路径，本地预览不显示属正常。
+- **数据一致性自检**：工作区根目录（仓库外）`check-data.mjs`，`node check-data.mjs` 校验 `DATA` / `VIS` / `WALL` / `PAL` / `SUMMIT` 一一对应、29 幕装置互不重复、座数合计约 600.2、每个装置可生成。仅开发期运行，不参与线上渲染。已知口径差异：冷冻蔬菜主类比字形「头」（蓝鲸）与山谱「斤」不同，属两套口径，脚本仅提示不判错。
+- **本地验收**：9 种视口（320/360/390/414/768/1440 + 3 种横屏手机）31 屏、无横向溢出、无 JS 错误、巨数不被字幕条裁切；下滑到底再回滚第一屏：`.in` 保留、巨数终值 15,159、装置重画 66 字形、数字不重播。
+
 ## 本地预览
 
 直接双击打开 `index.html`；或 `python3 -m http.server 8000`。

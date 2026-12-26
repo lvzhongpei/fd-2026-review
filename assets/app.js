@@ -980,6 +980,32 @@
     screens.forEach(function (s) { ioIn.observe(s); });
     $('.sumhero') && ioIn.observe($('.sumhero'));
 
+    /* 离屏回收：滚远后释放该屏装置的字形节点，控制常驻 DOM；回滚时由 ioWarm 重画。
+       120% 视口外才回收（比预热的 80% 更远），避免刚回收又立刻重画。
+       .in 不移除、ioIn 已 unobserve，回滚看到的是静止终值，不会重播数字滚动。 */
+    var ioRecycle = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) return;
+        var el = en.target, i, svg;
+        if (el.classList.contains('sumhero')) {
+          if (!paintedSum) return;
+          svg = $('#sumVis');
+          if (svg) svg.innerHTML = '';
+          paintedSum = false;
+          ioWarm.observe(el);
+          return;
+        }
+        i = screens.indexOf(el);
+        if (i < 0 || !paintedCat[i]) return;
+        svg = $('.vis', el);
+        if (svg) svg.innerHTML = '';
+        paintedCat[i] = false;
+        ioWarm.observe(el);
+      });
+    }, { rootMargin: '120% 0px 120% 0px' });
+    screens.forEach(function (s) { ioRecycle.observe(s); });
+    $('.sumhero') && ioRecycle.observe($('.sumhero'));
+
     var wallEl = $('#wall');
     if (wallEl) {
       var ioWall = new IntersectionObserver(function (entries) {
