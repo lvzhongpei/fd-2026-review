@@ -38,17 +38,17 @@
     { name: '鸡肉制品', kicker: '出口', sub: '唐扬鸡块、唐扬串 · 折合 1,279,978 斤', lab: '唐扬鸡块、唐扬串 · 全年', num: '639,989', unit: '千克', line: '装满 <b>25</b> 个 40 尺冷链集装箱', foot: '每柜按 26 吨计 · 全年 639,989 千克', tone: 'yolk', vis: 'containers', glyph: '柜' },
     { name: '鱼排', kicker: '出口', sub: '鳕鱼排 · 全年 518,620 千克（1,037,240 斤）', lab: '5,186,200 片 · 一片按 1.5 厘米往上摞', num: '77.8', unit: '公里', line: '快够着 <b>100</b> 公里高的卡门线——太空的边缘', foot: '卡门线按 100 公里计 · 一片 100 克、厚 1.5 厘米', tone: 'ink', vis: 'tower', glyph: '片' },
     { name: '虾排', kicker: '出口', sub: '全年 517,800 千克（1,035,600 斤）', lab: '5,178,000 片 · 一片约 10×10 厘米', num: '123', unit: '个篮球场', line: '摊平能铺满 <b>123</b> 个标准篮球场', foot: '篮球场 28×15 米 · 一片 100 克、约 10×10 厘米', tone: 'paper', vis: 'courts', glyph: '片' },
-    { name: '出口用油', kicker: '出口', sub: '出口用油 · 全年 399,800 千克（799,600 斤）', lab: '399,800 千克 · 按 0.92 千克/升折', num: '86,913', unit: '个油桶', line: '灌进 <b>86,913</b> 个 5 升油桶，一滴不剩', foot: '5 升/桶、0.92 千克/升估算 · 出口的油按千克计', tone: 'yolk', vis: 'pyramid', glyph: '桶' },
-    { name: '冷冻水果', kicker: '出口', sub: '冷冻莓类 · 全年 141,000 千克（282,000 斤）', lab: '2.5 克一颗 · 全年共', num: '56,400,000', unit: '颗', line: '一秒数一颗，要数 <b>1.8</b> 年才数得完', foot: '2.5 克/颗估算 · 全年 141,000 千克', tone: 'teal', vis: 'scatter', glyph: '颗' },
+    { name: '出口用油', kicker: '出口', sub: '出口用油 · 全年 399,800 千克（799,600 斤）', lab: '399,800 千克 · 按 0.92 千克/升折', num: '434,565', unit: '升', line: '灌进 <b>86,913</b> 个 5 升油桶，够 <b>435</b> 辆家用车烧一整年', foot: '5 升/桶、0.92 千克/升 · 家用车年耗油按 1,000 升估算', tone: 'yolk', vis: 'pyramid', glyph: '桶' },
+    { name: '冷冻水果', kicker: '出口', sub: '冷冻莓类 · 全年 141,000 千克（282,000 斤）', lab: '2.5 克一颗 · 全苏州来吃', num: '56,400,000', unit: '颗', line: '＝ 全苏州 <b>1,296 万</b> 人，每人每天一颗，够连吃 <b>4.4</b> 天', foot: '2.5 克/颗估算 · 全年 141,000 千克 · 苏州常住人口约 1,296 万', tone: 'teal', vis: 'scatter', glyph: '颗' },
     { name: '食用油', kicker: '非出口 · 原料', sub: '全年 3,625,282 升 · 按升单独计', lab: '非出口食用油 · 全年', num: '3,625,282', unit: '升', line: '＝ <b>1.45</b> 个标准泳池，或 <b>18,126</b> 个浴缸', foot: '泳池 50×25×2 米 · 浴缸 200 升 · 全年按升计', tone: 'yolk', vis: 'waveRows', glyph: '升' },
-    { name: '面粉', kicker: '非出口 · 原料', sub: '全年 1,872,885 千克（3,745,770 斤）', lab: '1,872,885 千克 · 二两一个全蒸', num: '18,728,850', unit: '个馒头', line: '＝ <b>74,915</b> 袋 25 千克装的面粉，一袋不留全蒸完', foot: '馒头按二两（100 克）一个 · 25 千克/袋', tone: 'paper', vis: 'mountainGlyphs', glyph: '个' },
+    { name: '面粉', kicker: '非出口 · 原料', sub: '全年 1,872,885 千克（3,745,770 斤）', lab: '1,872,885 千克 · 二两一个全蒸', num: '18,728,850', unit: '个馒头', line: '排成方阵，<b>4,328</b> 行 × <b>4,328</b> 列，一眼望不到头', foot: '馒头按二两（100 克）一个 · 25 千克/袋 · 18,728,850 ≈ 4,328²', tone: 'paper', vis: 'mountainGlyphs', glyph: '个' },
     { name: '大米', kicker: '非出口 · 原料', sub: '全年 1,609,049 千克（3,218,098 斤）', lab: '一碗二两米 · 全年能盛', num: '16,090,490', unit: '碗', line: '每人每天半斤，够 <b>17,633</b> 人吃上一整年', foot: '一碗按二两米计 · 全年 3,218,098 斤', tone: 'leaf', vis: 'rings', glyph: '碗' },
-    { name: '盐', kicker: '非出口 · 原料', sub: '全年 122,969 千克（245,938 斤）', lab: '每人每天 5 克 · 全年盐够', num: '67,380', unit: '人吃一年', line: '每人每天 5 克，够 <b>67,380</b> 人吃上一整年', foot: '每人每天 5 克计 · 全年 122,969 千克', tone: 'tomato', vis: 'snowfall', glyph: '粒' },
+    { name: '盐', kicker: '非出口 · 原料', sub: '全年 122,969 千克（245,938 斤）', lab: '一盘菜撒 5 克盐 · 全年共', num: '24,593,800', unit: '盘菜', line: '一盘撒 5 克，够炒 <b>2,459 万</b> 盘家常菜', foot: '全年 122,969 千克（245,938 斤）· 一盘菜按 5 克盐计', tone: 'tomato', vis: 'snowfall', glyph: '粒' },
     { name: '白糖', kicker: '非出口 · 原料', sub: '全年 113,866 千克（227,731 斤）', lab: '一勺 10 克 · 全年白糖共', num: '11,386,570', unit: '勺', line: '一勺一勺舀，能舀 <b>11,386,570</b> 勺', foot: '一勺按 10 克计 · 全年 227,731 斤', tone: 'paper', vis: 'forest', glyph: '勺' },
     { name: '酱油', kicker: '非出口 · 原料', sub: '全年 113,042 千克（226,084 斤）', lab: '1.2 千克/升 · 500 毫升一瓶', num: '188,403', unit: '瓶', line: '500 毫升一瓶，能装 <b>188,403</b> 瓶', foot: '酱油密度按 1.2 千克/升估算 · 全年 226,084 斤', tone: 'teal', vis: 'skyline', glyph: '瓶' },
     { name: '牛奶', kicker: '非出口 · 原料', sub: '全年 1,592,304 千克（3,184,608 斤）', lab: '250 克一盒 · 全年共', num: '6,369,216', unit: '盒', line: '＝ <b>159</b> 头奶牛，不眠不休挤上一整年', foot: '每头奶牛年产奶按 10 吨计 · 全年 1,592,304 千克', tone: 'leaf', vis: 'waveText', glyph: '盒' },
-    { name: '鸡腿', kicker: '非出口 · 肉类', sub: '2,414,126 个 · 折合 1,207,063 只鸡腿', lab: '每列高铁 576 座 · 每人 2 只', num: '2,096', unit: '列高铁', line: '满员高铁一列列排开，才装得下 <b>2,096</b> 列', foot: '按 8 节编组 576 座计 · 全年 2,414,126 个鸡腿', tone: 'tomato', vis: 'trains', glyph: '只' },
-    { name: '整鸡', kicker: '非出口 · 肉类', sub: '全年 21,223 只 · 原表单位即为「只」', lab: '全苏州约 1,296 万人来分', num: '21,223', unit: '只', line: '每 <b>611</b> 个苏州人，才分得到 1 只整鸡', foot: '苏州常住人口按约 1,296 万人计 · 原表单位即为「只」', tone: 'paper', vis: 'roundtable', glyph: '只' },
+    { name: '鸡腿', kicker: '非出口 · 肉类', sub: '2,414,126 个 · 折合 1,207,063 只鸡腿', lab: '每列高铁 8 节 · 全年共', num: '16,768', unit: '节车厢', line: '节节相连 <b>419</b> 公里，比<span style="white-space:nowrap">苏州<span class="arrow">⇄</span>上海</span>往返 <b>2</b> 趟还长', foot: '2,096 列 × 8 节 = 16,768 节 · 每节按 25 米计 · 苏沪往返按 200 公里', tone: 'tomato', vis: 'trains', glyph: '只' },
+    { name: '整鸡', kicker: '非出口 · 肉类', sub: '全年 21,223 只 · 原表单位即为「只」', lab: '一桌一只整鸡 · 10 人一桌', num: '212,230', unit: '人', line: '摆满 <b>21,223</b> 桌年夜饭，够 <b>21.2 万</b> 人同时开席', foot: '10 人一桌、每桌 1 只整鸡 · 全年 21,223 只', tone: 'paper', vis: 'roundtable', glyph: '只' },
     { name: '翅根', kicker: '非出口 · 肉类', sub: '全年 496,560 个', lab: '一个接一个 · 每个按 5 厘米排', num: '24.8', unit: '公里', line: '比半程马拉松（21.0975 公里）还长 <b>3.7</b> 公里', foot: '每个翅根按 5 厘米计 · 全年 496,560 个', tone: 'leaf', vis: 'pathRun', glyph: '根' },
     { name: '翅中', kicker: '非出口 · 肉类', sub: '全年 143,780 个 · 两两分给 71,890 人', lab: '143,780 个 · 每人 2 个', num: '71,890', unit: '人', line: '差不多坐满 <b>9</b> 成鸟巢（80,000 个座位）', foot: '鸟巢按 80,000 座计 · 每人 2 个翅中', tone: 'ink', vis: 'arena', glyph: '个' },
     { name: '鸡蛋', kicker: '非出口 · 肉类', sub: '全年 20,165,763 枚 · 60 克/枚', lab: '20,165,763 枚 · 一天一枚', num: '55,249', unit: '年', line: '从 <b>5 万多年</b>前的旧石器时代，一天一枚吃到现在', foot: '60 克/枚、1,209,946 千克 · 每 1.56 秒下线一枚', tone: 'yolk', vis: 'eggMatrix', glyph: '枚' },
@@ -543,16 +543,28 @@
       return out;
     },
 
-    /* 22 整鸡 — round table: ring of 人 around one 鸡 */
+    /* 22 整鸡 — banquet grid: 21,223 桌年夜饭，一桌一只鸡、10 人一席 */
     roundtable: function (W, H, P, g, uid, top) {
-      var span = H * 0.95 - top;
-      var R = Math.min(W * 0.33, span * 0.42), cx = W * 0.5, cy = top + span * 0.5 + R * 0.04, out = '', i;
-      out += '<circle class="fade" style="--d:80ms" cx="' + cx + '" cy="' + cy + '" r="' + (R * 0.8).toFixed(1) + '" fill="none" stroke="' + P.line + '" stroke-opacity=".55" stroke-width="2"/>';
-      out += '<circle class="fade" style="--d:130ms" cx="' + cx + '" cy="' + cy + '" r="' + (R * 0.66).toFixed(1) + '" fill="none" stroke="' + P.line + '" stroke-opacity=".28" stroke-width="1.6"/>';
-      out += '<text class="g" x="' + cx + '" y="' + cy + '" text-anchor="middle" dominant-baseline="central" font-size="' + (R * 0.62).toFixed(1) + '" fill="' + P.g[1] + '" style="--d:220ms">鸡</text>';
-      for (i = 0; i < 40; i++) {
-        var a = (i / 40) * Math.PI * 2 - Math.PI / 2;
-        out += T(cx + Math.cos(a) * R, cy + Math.sin(a) * R, Math.max(W * 0.032, R * 0.125), [P.g[0], P.g[0], P.g[2], P.g[3]][i % 4], g, 140 + i * 16);
+      var span = H * 0.95 - top, out = '', r, c, k;
+      var cols = W < 480 ? 4 : 5;
+      var rows = span < 240 ? 3 : 4;
+      var cw = W * 0.9 / cols, ch = span / rows;
+      var R = Math.min(cw, ch) * 0.44;
+      var x0 = W * 0.05 + cw / 2, y0 = top + ch / 2;
+      out += '<line class="fade" style="--d:80ms" x1="' + (W * 0.03).toFixed(1) + '" y1="' + (top - 6).toFixed(1) + '" x2="' + (W * 0.97).toFixed(1) + '" y2="' + (top - 6).toFixed(1) + '" stroke="' + P.line + '" stroke-opacity=".3" stroke-width="1.4"/>';
+      for (r = 0; r < rows; r++) {
+        for (c = 0; c < cols; c++) {
+          var cx = x0 + c * cw, cy = y0 + r * ch;
+          var d = 140 + (r * cols + c) * 26;
+          var rr = R * (0.86 + r * 0.05);
+          out += '<circle class="fade" style="--d:' + d + 'ms" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="none" stroke="' + P.line + '" stroke-opacity=".5" stroke-width="1.6"/>';
+          out += '<circle class="fade" style="--d:' + (d + 30) + 'ms" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (rr * 0.72).toFixed(1) + '" fill="none" stroke="' + P.line + '" stroke-opacity=".2" stroke-width="1.2"/>';
+          out += '<text class="g" x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + (rr * 0.95).toFixed(1) + '" fill="' + P.g[1] + '" style="--d:' + (d + 60) + 'ms">鸡</text>';
+          for (k = 0; k < 10; k++) {
+            var a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+            out += T(cx + Math.cos(a) * rr * 1.12, cy + Math.sin(a) * rr * 1.12, Math.max(W * 0.018, rr * 0.3), [P.g[0], P.g[3], P.g[0], P.g[2]][k % 4], g, d + 70 + k * 12);
+          }
+        }
       }
       return out;
     },
