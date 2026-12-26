@@ -336,13 +336,14 @@ h1{
 
   /* cover desktop */
   .cover{flex-direction:column;padding:clamp(26px,2.6vw,44px) clamp(32px,5.4vw,96px) clamp(22px,2vw,36px)}
-  .cover__body{flex:1;min-height:0;justify-content:center;margin-top:0;padding-block:0}
-  .cover__count{margin-top:clamp(48px,6vh,64px)}
+  .cover__body{flex:1;min-height:0;justify-content:center;margin-top:0;padding-block:0;transform-origin:left center}
+  .cover__count{margin-top:clamp(20px,6vh,64px)}
   .cover::before{content:"2026";position:absolute;right:.02em;bottom:-.1em;font-family:var(--font-num);font-weight:700;font-size:37vw;line-height:.7;color:transparent;-webkit-text-stroke:2px rgba(255,248,234,.32);z-index:0;pointer-events:none}
   .cover::after{content:"";position:absolute;right:6.5vw;top:11vh;width:30vw;height:30vw;border-radius:50%;background:#F5B82E;z-index:0;pointer-events:none}
-  .cover__29{font-size:clamp(12rem,25vw,23rem)}
-  .cover__unit{font-size:clamp(2.6rem,4.2vw,4.6rem);padding-bottom:clamp(14px,4vh,40px)}
-  .cover__title{font-size:clamp(2.8rem,5.6vw,5.2rem);margin-top:clamp(6px,1.4vh,16px)}
+  /* 字号同时受视口高度约束：矮桌面窗口下内容才不会溢出 flex 居中区压到上下文字 */
+  .cover__29{font-size:clamp(7rem,min(25vw,40vh),23rem)}
+  .cover__unit{font-size:clamp(2rem,min(4.2vw,8vh),4.6rem);padding-bottom:clamp(14px,4vh,40px)}
+  .cover__title{font-size:clamp(2rem,min(5.6vw,10vh),5.2rem);margin-top:clamp(6px,1.4vh,16px)}
   .cover__sub{font-size:clamp(1rem,1.15vw,1.15rem)}
   .cover__cast{margin-top:0}
   .cover__cast-row{max-width:860px;gap:5px}

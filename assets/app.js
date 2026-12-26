@@ -867,6 +867,22 @@
       h.style.fontSize = (fs * (avail / w) * 0.99).toFixed(2) + 'px';
     }
   }
+  // 封面兜底：桌面矮窗口或字体度量不同时，正文块会溢出 flex 居中区压到顶部品牌/底部演员表。
+  // 直接量首尾子元素的真实间距（scrollHeight 对负向溢出不准），超出就整体等比缩到可用高度内。
+  function fitCover() {
+    var body = $('.cover__body');
+    if (!body || body.children.length < 2) return;
+    body.style.transform = '';
+    // 只兜底桌面版式：手机竖屏与矮横屏各走独立版式，不参与缩放
+    if (!(window.matchMedia && window.matchMedia('(min-width:900px)').matches)) return;
+    var avail = body.clientHeight;
+    var first = body.children[0].getBoundingClientRect();
+    var last = body.children[body.children.length - 1].getBoundingClientRect();
+    var need = last.bottom - first.top;
+    if (!avail || !need) return;
+    var s = Math.min(1, avail / need);
+    if (s < 0.995) body.style.transform = 'scale(' + (s * 0.98).toFixed(4) + ')';
+  }
 
   /* ------------------------------------------------------------------
      COUNT-UP · 巨数从 0 滚到目标值（与 CSS 放大动画同时进行）
@@ -949,6 +965,7 @@
   function paintAll() {
     screens.forEach(function (s, i) { if (paintedCat[i]) paintScreen(i); });
     if (paintedSum) paintSum();
+    fitCover();
   }
 
   /* ------------------------------------------------------------------
@@ -1065,6 +1082,7 @@
       if (!n.getAttribute('data-raw')) n.setAttribute('data-raw', n.textContent.trim());
     });
     if (!hasIO) paintAll();
+    fitCover();
     countUp($('.cover__29'), 0.22, 0.92);
     onScroll();
     window.addEventListener('load', function () { paintAll(); onScroll(); });
